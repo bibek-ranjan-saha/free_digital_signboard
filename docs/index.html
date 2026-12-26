@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Digital Signboard | Open-Source Digital Signage for Android TV</title>
+  <meta name="description" content="Turn Android TV or Google TV into a digital menu board, lobby display or billboard. Update from a browser on the same Wi-Fi and play your playlist offline.">
+  <link rel="canonical" href="https://bibek-ranjan-saha.github.io/free_digital_signboard/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Digital Signboard for Android TV">
+  <meta property="og:description" content="A free and open-source digital signage player with a Wi-Fi dashboard built into the TV.">
+  <meta property="og:url" content="https://bibek-ranjan-saha.github.io/free_digital_signboard/">
+  <meta property="og:image" content="https://bibek-ranjan-saha.github.io/free_digital_signboard/social.png">
+  <meta property="og:image:alt" content="Free Digital Signboard showing a digital café menu on a TV">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f6ef">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Free Digital Signboard",
+    "description": "An open-source digital signage player with an on-TV Wi-Fi dashboard for Android TV and Google TV.",
+    "operatingSystem": "Android TV 8.0 or later, Google TV",
+    "applicationCategory": "MultimediaApplication",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "url": "https://bibek-ranjan-saha.github.io/free_digital_signboard/",
+    "license": "https://opensource.org/license/mit"
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span> Signboard<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="#use-cases">Use cases</a><a href="#setup">Setup</a><a href="https://github.com/bibek-ranjan-saha/free_digital_signboard">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> OPEN SOURCE FOR ANDROID TV</p>
+        <h1>Give your TV<br>a job.</h1>
+        <p class="lead">Turn an Android TV into a digital sign. Edit from your browser over Wi-Fi, then let the TV play your menus, events, and announcements offline.</p>
+        <div class="buttons"><a class="button primary" href="#setup">Get started <span class="external-arrow" aria-hidden="true"></span></a><button class="button share" id="share" type="button" hidden>Share project <span class="external-arrow" aria-hidden="true"></span></button></div>
+        <p class="share-status" id="share-status" role="status"></p>
+      </div>
+      <figure class="showcase" aria-label="A sample café menu displayed on a television">
+        <div class="tv">
+          <div class="menu-display">
+            <div class="menu-content">
+              <p>THE CORNER CAFÉ</p>
+              <h2>Today’s menu</h2>
+              <dl><div><dt>House coffee</dt><dd>$3</dd></div><div><dt>Iced latte</dt><dd>$5</dd></div><div><dt>Banana bread</dt><dd>$4</dd></div></dl>
+            </div>
+            <div class="menu-decoration" aria-hidden="true"></div>
+          </div>
+        </div>
+        <figcaption><span></span> A menu board running on Android TV</figcaption>
+      </figure>
+    </section>
+
+    <section class="features" id="use-cases">
+      <div class="wrap">
+        <p class="eyebrow">USE CASES</p>
+        <h2>One screen, many uses.</h2>
+        <div class="cards">
+          <article><span aria-hidden="true">☰</span><h3>Digital menu boards</h3><p>Update prices and specials, and schedule breakfast and lunch menus.</p></article>
+          <article><span aria-hidden="true">▧</span><h3>Retail and local ads</h3><p>Loop product photos, promotional slides, and muted video clips.</p></article>
+          <article><span aria-hidden="true">✳</span><h3>Schools and offices</h3><p>Show announcements, opening hours, and visitor instructions.</p></article>
+          <article><span aria-hidden="true">↗</span><h3>Events and directions</h3><p>Show what’s coming up and guide guests around your venue.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup wrap" id="setup">
+      <div><p class="eyebrow">SETUP</p><h2>From TV to sign.</h2><p class="setup-intro">Use Android TV 8.0 or later or a compatible Google TV device. You’ll need a browser on the same private Wi-Fi subnet.</p><a class="button primary" href="https://github.com/bibek-ranjan-saha/free_digital_signboard#build-from-source">Build the APK <span class="external-arrow" aria-hidden="true"></span></a></div>
+      <ol>
+        <li><h3>Open editing on the TV</h3><p>Install the app, open it, and press OK on the remote.</p></li>
+        <li><h3>Pair your browser</h3><p>Use the address shown on the TV. Compare the certificate fingerprint before entering the pairing code.</p></li>
+        <li><h3>Publish your playlist</h3><p>Build a queue of slides, choose their duration and optional hours, and publish it to the TV.</p></li>
+      </ol>
+    </section>
+
+    <section class="faq wrap" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Questions</h2>
+      <details><summary>Does the TV need internet access?</summary><p>Playback works offline after you publish. Edits use the local dashboard hosted by the TV.</p></details>
+      <details><summary>How is the local dashboard protected?</summary><p>Editing starts with the TV remote, uses HTTPS and a one-time pairing code, and closes automatically after 20 minutes. Verify the certificate fingerprint before pairing.</p></details>
+      <details><summary>What files can I display?</summary><p>Play JPEG, PNG, WebP, and supported MP4 files alongside built-in text slides. Videos play muted.</p></details>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span>Free Digital Signboard · MIT license</span><a href="https://github.com/bibek-ranjan-saha/free_digital_signboard">Source and community</a></footer>
+</body>
+</html>

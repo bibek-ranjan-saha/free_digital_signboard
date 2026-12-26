@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Free Digital Signboard</string>
+    <string name="controller_paired">Controller paired</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#CCFD87</item>
+        <item name="android:windowBackground">#151B17</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

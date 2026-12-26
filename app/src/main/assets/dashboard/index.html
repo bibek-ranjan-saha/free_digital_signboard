@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Signboard · TV dashboard</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main id="pair-screen" class="pair-screen">
+    <section class="pair-main" aria-labelledby="pair-heading">
+      <a class="brand" href="/" aria-label="Signboard dashboard"><span class="brand-icon" aria-hidden="true"></span> Signboard<span class="brand-dot">.</span></a>
+      <div class="pair-content">
+        <span class="pill"><i></i> Local TV dashboard</span>
+        <h1 id="pair-heading">Your screen,<br>within reach.</h1>
+        <p>Compare the browser’s certificate fingerprint with the one on your TV. Then enter the TV’s pairing code.</p>
+        <form id="pair-form">
+          <label for="pair-code">TV pairing code</label>
+          <div class="pair-fields">
+            <input id="pair-code" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX XXXX XXXX" required>
+            <button class="button primary" type="submit">Pair TV <span class="external-arrow" aria-hidden="true"></span></button>
+          </div>
+          <p id="pair-status" class="message" role="status"></p>
+        </form>
+        <details class="pair-help"><summary>Why does the browser show a warning?</summary><p>The TV creates its own certificate. In a browser that shows certificate details, compare the entire SHA-256 fingerprint with the TV. Continue only if it matches. If your browser cannot show it, use a desktop browser that can.</p></details>
+      </div>
+      <p class="pair-footer">Free Digital Signboard <span>·</span> Open source</p>
+    </section>
+    <div class="pair-art" aria-hidden="true">
+      <div class="pair-art-label"><span>✳</span> FREE DIGITAL SIGNBOARD</div>
+      <div class="art-screen"><div class="art-glow"></div><div class="art-content"><small>ON DISPLAY</small><strong>Good things<br>are on screen.</strong><span>Made to be seen.</span></div></div>
+      <div class="art-caption"><i></i> YOUR CONTENT. YOUR NETWORK.</div>
+    </div>
+  </main>
+
+  <div id="dashboard" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"></span> Signboard<span class="brand-dot">.</span></div>
+      <nav aria-label="Dashboard">
+        <button class="nav-btn active" data-page="playlist" aria-current="page"><span aria-hidden="true">▤</span> Playlist</button>
+        <button class="nav-btn" data-page="media"><span aria-hidden="true">▧</span> Media library</button>
+        <button class="nav-btn" data-page="connection"><span aria-hidden="true">◎</span> Connection</button>
+      </nav>
+      <div class="local"><i></i><div><strong>Local connection</strong><small id="tv-address"></small></div></div>
+    </aside>
+
+    <main id="workspace" class="workspace">
+      <header class="topbar">
+        <div class="top-path">Dashboard <span aria-hidden="true">/</span> <strong id="breadcrumb">Playlist</strong></div>
+        <span class="pill"><i></i> TV paired</span>
+      </header>
+      <div class="main-content">
+        <p id="status" class="message dashboard-status" role="status" hidden></p>
+        <section id="playlist-page">
+          <div class="page-heading">
+            <div><h1>Playlist</h1><p>Organize the slides that play on your TV.</p></div>
+            <div class="actions"><button id="reload" class="button secondary" type="button">Reload</button><button id="publish" class="button primary" type="button">Publish to TV <span class="external-arrow" aria-hidden="true"></span></button></div>
+          </div>
+          <div class="work-grid">
+            <section class="panel queue" aria-labelledby="queue-title">
+              <div class="panel-head"><div><h2 id="queue-title">Slide queue</h2><p id="slide-count"></p></div><button id="add" class="button add" type="button" aria-expanded="false" aria-controls="presets">＋ Add slide</button></div>
+              <div id="presets" class="presets" hidden>
+                <button data-preset="announcement">Announcement</button><button data-preset="menu">Menu</button>
+                <button data-preset="event">Event</button><button data-preset="directions">Directions</button>
+                <button data-preset="image">Image</button><button data-preset="video">Video</button>
+              </div>
+              <ol id="slide-list" class="slide-list"></ol>
+              <p id="empty-queue" class="empty" hidden>Add a slide to start building your playlist.</p>
+              <div class="queue-footer"><span id="publish-state">Matches TV</span><span>↻ Loops on TV</span></div>
+            </section>
+            <section class="panel preview-panel" aria-labelledby="preview-title">
+              <div class="panel-head"><div><h2 id="preview-title">Slide preview</h2><p>Selected slide</p></div><span class="aspect">16:9</span></div>
+              <div class="preview-container">
+                <div id="preview" class="preview forest announcement">
+                  <div id="preview-copy"><span id="preview-label"></span><strong id="preview-heading"></strong><div id="preview-body"></div></div>
+                  <img id="preview-image" alt="Selected slide image" hidden>
+                </div>
+              </div>
+            </section>
+
+            <section id="editor" class="panel editor" aria-labelledby="editor-title" hidden>
+              <div class="panel-head"><div><h2 id="editor-title">Edit slide</h2><p id="edit-name"></p></div><div class="actions editor-actions">
+                <button id="move-up" class="button secondary icon-button" type="button" aria-label="Move slide up" title="Move up">↑</button>
+                <button id="move-down" class="button secondary icon-button" type="button" aria-label="Move slide down" title="Move down">↓</button>
+                <button id="remove-slide" class="button danger" type="button">Remove</button></div></div>
+              <div class="editor-fields">
+                <div id="text-fields" class="field-group">
+                  <label>Label<input id="label" maxlength="32" placeholder="Optional heading label"></label>
+                  <label>Title<input id="title" maxlength="72"></label>
+                  <label>Details<textarea id="body" rows="3" maxlength="400"></textarea><span id="body-tip" class="muted"></span></label>
+                  <label>Color theme<select id="theme"><option value="forest">Forest</option><option value="paper">Paper</option><option value="plum">Plum</option><option value="slate">Slate</option></select></label>
+                </div>
+                <div id="media-fields" class="field-group" hidden>
+                  <label>Media file<select id="asset"></select></label>
+                  <label class="upload-label">Upload a file<input id="slide-upload" type="file"></label>
+                </div>
+                <div class="field-group timing">
+                  <h3>Playback</h3>
+                  <label><span id="duration-label">Duration in seconds</span><input id="seconds" type="number" min="3" max="600" step="1"></label>
+                  <label class="checkbox"><input id="schedule" type="checkbox"> Schedule daily hours</label>
+                  <div id="schedule-fields" class="times" hidden>
+                    <label>Start time<input id="start" type="time"></label>
+                    <label>End time<input id="end" type="time"></label>
+                  </div>
+                  <p class="muted">Times use the TV’s clock. A range can run overnight.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="media-page" hidden>
+          <div class="page-heading"><div><h1>Media library</h1><p>Files stay on the TV. Use JPEG, PNG, WebP or MP4 up to 100 MiB.</p></div></div>
+          <div class="panel media-panel"><div class="panel-head"><h2>On this TV</h2><label class="upload-label">Upload media<input id="library-upload" type="file" accept="image/jpeg,image/png,image/webp,video/mp4"></label></div>
+            <ul id="asset-list" class="asset-list"></ul><p id="empty-media" class="empty" hidden>No media uploaded yet.</p></div>
+        </section>
+
+        <section id="connection-page" hidden>
+          <div class="page-heading"><div><h1>Connection</h1><p>Manage this editing session.</p></div></div>
+          <div class="panel connection-panel"><div class="panel-head"><h2>Paired TV</h2><span class="pill"><i></i> Connected</span></div>
+            <div class="connection-body"><p id="connected-url"></p><p>Editing closes 20 minutes after it starts. The TV keeps playing its last published playlist.</p>
+              <button id="disconnect" class="button danger" type="button">End editing session</button></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
